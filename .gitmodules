@@ -1,0 +1,3 @@
+[submodule "LR2/LR2/geometric_lib"]
+	path = LR2/LR2/geometric_lib
+	url = https://github.com/smartiqaorg/geometric_lib
