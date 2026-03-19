@@ -21,7 +21,12 @@ def task_1():
 def task_2():
     """A loop that takes integers and calculates the arithmetic mean of even numbers."""
     nums = utils.ints_input("Write nums: ", break_value=1)
-    print(f"Average: {sum(nums) / len(nums)}")
+    sum_num = 0
+    counter = 0
+    for num in nums:
+        sum_num += num
+        counter += 1
+    print(f"Average: {sum_num / counter}")
 
 
 def task_3():

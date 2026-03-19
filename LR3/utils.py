@@ -1,4 +1,4 @@
-"""Utils for calculations"""
+"""Utils for calculations and validation"""
 
 import math
 from functools import wraps
@@ -57,19 +57,16 @@ def float_input(message: str = "") -> float:
     return float(input(message))
 
 
-def ints_input(message: str = "", seq: list[int] = None, break_value: int = 0) -> list:
+def ints_input(message: str = "", break_value: int = 0):
     """Input integers list via loop"""
-    if seq is None:
-        seq = []
     counter = 0
     print(message)
     while True:
         n = int_input(f"{counter + 1}: ")
-        seq.append(n)
+        yield n
         counter += 1
         if n == break_value:
             break
-    return seq
 
 
 def ints_gen_input(message: str = "", seq: list[int] = None) -> list[int]:
