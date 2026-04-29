@@ -3,15 +3,19 @@
 from dataclasses import dataclass, asdict
 
 
+class StrMixin:
+    """to string mixin"""
+
+    def __str__(self):
+        return str(asdict(self))
+
+
 @dataclass
-class TreesInfo:
+class TreesInfo(StrMixin):
     """Info about trees of some type"""
     name: str
     count: int
     health_count: int
-
-    def __str__(self):
-        return str(asdict(self))
 
 
 class Forest:
