@@ -1,0 +1,16 @@
+venv
+.vscode
+**/__pycache__
+**/.pytest_cache
+**/*.egg-info
+!requirements.txt
+.env
+
+!oec.csv
+!lorem.txt
+
+**/*.csv
+**/*.pickle
+*.txt
+*.zip
+*.png
