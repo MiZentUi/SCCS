@@ -6,11 +6,13 @@ venv
 !requirements.txt
 .env
 
-!oec.csv
-!lorem.txt
-
 **/*.csv
+
+
 **/*.pickle
 *.txt
 *.zip
 *.png
+
+!oec.csv
+!lorem.txt
