@@ -31,6 +31,9 @@ class Report:
         plt.ylabel("F(x)")
 
         plt.legend(["Series", "Math"])
+        if len(self.x) > 0 and len(self.res) > 0:
+            plt.text(self.x[0], self.res[-1],
+                     r"$\ln{\frac{x+1}{x-1}}$", fontsize=16)
         plt.savefig('plot.png')
         plt.show()
 

@@ -26,9 +26,10 @@ class Matrix:
         self._m = m
         self.regenerate()
 
-    def regenerate(self) -> None:
+    def regenerate(self, seed: int | None = None) -> None:
         """regerate matrix"""
-        self._matrix = np.random.default_rng().random((self._n, self._m)) * 10
+        self._matrix = np.random.default_rng(
+            seed).random((self._n, self._m)) * 10
 
     @staticmethod
     def median(array: np.ndarray):
@@ -37,8 +38,7 @@ class Matrix:
         n = len(sorted_array)
         if n % 2 == 1:
             return sorted_array[n // 2]
-        else:
-            return (sorted_array[n // 2 - 1] + sorted_array[n // 2]) / 2
+        return (sorted_array[n // 2 - 1] + sorted_array[n // 2]) / 2
 
     def calc(self, b: float) -> Report:
         """all matrix elements where absolute value greater than b"""
