@@ -1,0 +1,22 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Контакты{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Контакты сотрудников</h2>
+        <div class="property-grid">
+            {% for employee in employees %}
+                <article class="card">
+                    <h3 style="margin-top:0;">{{ employee.full_name }}</h3>
+                    <p><strong>{{ employee.position|default:"Сотрудник" }}</strong></p>
+                    <p>{{ employee.responsibilities|default:"Консультирование клиентов и сопровождение сделок." }}</p>
+                    <p>Телефон: {{ employee.phone }}</p>
+                    <p>Email: {{ employee.user.email|default:"не указан" }}</p>
+                </article>
+            {% empty %}
+                <p>Сотрудники пока не добавлены.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

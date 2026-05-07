@@ -1,0 +1,96 @@
+{% extends "agency/base.html" %}
+{% load agency_extras %}
+
+{% block title %}{{ property.title }}{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+            <div>
+                <h2 style="margin:0;">{{ property.title }}</h2>
+                <p>{{ property.city }}, {{ property.address }}</p>
+                <p>{{ property.get_deal_kind_display }} | {{ property.property_type.name }}</p>
+            </div>
+            {% if user.is_authenticated and user_profile and user_profile.is_employee %}
+                <div class="actions">
+                    <a href="{% url 'realty:property-edit' property.slug %}">Редактировать</a>
+                    <a href="{% url 'realty:property-delete' property.slug %}">Удалить</a>
+                </div>
+            {% endif %}
+        </div>
+        <p>{{ property.description }}</p>
+        <div class="grid">
+            <article class="card">
+                <h3 style="margin-top:0;">Параметры</h3>
+                <p>Цена: {{ property.price }} BYN</p>
+                <p>Комнат: {{ property.rooms }}</p>
+                <p>Площадь: {{ property.area_sqm }} м²</p>
+                <p>Статус: {{ property.get_status_display }}</p>
+                <p>Владелец: {{ property.owner.full_name }}</p>
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Даты</h3>
+                <p>Создано для пользователя: {{ property.created_at|local_datetime:user_timezone }}</p>
+                <p>Создано для UTC: {{ property.created_at|utc_datetime }}</p>
+                <p>Обновлено для пользователя: {{ property.updated_at|local_datetime:user_timezone }}</p>
+                <p>Обновлено для UTC: {{ property.updated_at|utc_datetime }}</p>
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Ответственные сотрудники</h3>
+                {% for agent in property.agents.all %}
+                    <p>{{ agent.full_name }}{% if agent.position %}, {{ agent.position }}{% endif %}</p>
+                {% empty %}
+                    <p>Сотрудники не назначены.</p>
+                {% endfor %}
+            </article>
+        </div>
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Удобства</h2>
+        {% for amenity in property.amenities.all %}
+            <span class="button">{{ amenity.name }}</span>
+        {% empty %}
+            <p>Удобства не указаны.</p>
+        {% endfor %}
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Внешние API</h2>
+        {% for error in api_errors %}
+            <p class="danger">{{ error }}</p>
+        {% endfor %}
+        <div class="grid">
+            <article class="card">
+                <h3 style="margin-top:0;">Геолокация</h3>
+                {% if geocode %}
+                    <p>{{ geocode.display_name }}</p>
+                    <p>Широта: {{ geocode.lat }}</p>
+                    <p>Долгота: {{ geocode.lon }}</p>
+                {% else %}
+                    <p>Координаты не получены.</p>
+                {% endif %}
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Погода</h3>
+                {% if weather %}
+                    <p>Температура: {{ weather.temperature }} °C</p>
+                    <p>Скорость ветра: {{ weather.wind_speed }} м/с</p>
+                    <p>Время обновления: {{ weather.time }}</p>
+                {% else %}
+                    <p>Погодные данные не получены.</p>
+                {% endif %}
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Пересчёт цены</h3>
+                {% if price_conversions %}
+                    {% for code, value in price_conversions.items %}
+                        <p>{{ code }}: {{ value }}</p>
+                    {% endfor %}
+                {% else %}
+                    <p>Нет курсов для пересчёта.</p>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+{% endblock %}

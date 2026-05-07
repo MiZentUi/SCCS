@@ -1,0 +1,21 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Новости{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Новости</h2>
+        <div class="cards">
+            {% for article in articles %}
+                <article class="card">
+                    <h3 style="margin-top:0;">{{ article.title }}</h3>
+                    <p>{{ article.summary }}</p>
+                    <p class="muted">{{ article.body|truncatewords:35 }}</p>
+                    <p class="muted">Опубликовано: {{ article.published_at|date:"d/m/Y H:i" }}</p>
+                </article>
+            {% empty %}
+                <p>Новостей пока нет.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
