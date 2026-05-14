@@ -1,0 +1,45 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Сделка{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+            <div>
+                <h2 style="margin:0;">Сделка №{{ deal.pk }}</h2>
+                <p>{{ deal.property.title }}</p>
+            </div>
+            {% if user_profile and user_profile.is_employee %}
+                <div class="actions">
+                    <a href="{% url 'realty:deal-edit' deal.pk %}">Редактировать</a>
+                    <a href="{% url 'realty:deal-delete' deal.pk %}">Удалить</a>
+                </div>
+            {% endif %}
+        </div>
+        <div class="grid">
+            <article class="card">
+                <h3 style="margin-top:0;">Основные данные</h3>
+                <p>Клиент: {{ deal.client.full_name }}</p>
+                <p>Менеджер: {{ deal.manager.full_name }}</p>
+                <p>Статус: {{ deal.get_status_display }}</p>
+                <p>Сумма: {{ deal.amount }} BYN</p>
+                <p>Комиссия: {{ deal.commission_percent }}%</p>
+                <p>Итого с комиссией: {{ deal.total_with_commission }} BYN</p>
+                <p>Скидка по промокоду: {{ deal.discount_amount }} BYN</p>
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Даты</h3>
+                <p>Договор: {{ deal.agreement_date|date:"d/m/Y" }}</p>
+                <p>Закрытие: {{ deal.closing_date|date:"d/m/Y"|default:"-" }}</p>
+                <p>Создано: {{ deal.created_at|date:"d/m/Y H:i" }}</p>
+                <p>Изменено: {{ deal.updated_at|date:"d/m/Y H:i" }}</p>
+            </article>
+        </div>
+        {% if deal.notes %}
+            <article class="card">
+                <h3 style="margin-top:0;">Примечание</h3>
+                <p>{{ deal.notes }}</p>
+            </article>
+        {% endif %}
+    </section>
+{% endblock %}

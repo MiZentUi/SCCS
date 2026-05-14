@@ -1,0 +1,64 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Сделки{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+            <div>
+                <h2 style="margin:0;">Сделки</h2>
+                <p class="muted">Список зависит от роли пользователя.</p>
+            </div>
+            {% if user_profile and user_profile.is_employee %}
+                <div><a class="button primary" href="{% url 'realty:deal-add' %}">Добавить сделку</a></div>
+            {% endif %}
+        </div>
+        <form method="get">
+            <div class="grid">
+                <div>
+                    <label for="id_q">Поиск</label>
+                    <input id="id_q" type="text" name="q" value="{{ current_filters.q }}" placeholder="Объект, клиент, менеджер, статус">
+                </div>
+                <div>
+                    <label for="id_sort">Сортировка</label>
+                    <select id="id_sort" name="sort">
+                        <option value="-agreement_date" {% if current_filters.sort == "-agreement_date" or not current_filters.sort %}selected{% endif %}>Сначала новые</option>
+                        <option value="agreement_date" {% if current_filters.sort == "agreement_date" %}selected{% endif %}>Сначала старые</option>
+                        <option value="amount" {% if current_filters.sort == "amount" %}selected{% endif %}>Сумма по возрастанию</option>
+                        <option value="-amount" {% if current_filters.sort == "-amount" %}selected{% endif %}>Сумма по убыванию</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit">Применить</button>
+        </form>
+    </section>
+
+    <section class="hero">
+        <table>
+            <thead>
+                <tr>
+                    <th>Объект</th>
+                    <th>Клиент</th>
+                    <th>Менеджер</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                    <th>Дата</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for deal in deals %}
+                    <tr>
+                        <td><a href="{% url 'realty:deal-detail' deal.pk %}">{{ deal.property.title }}</a></td>
+                        <td>{{ deal.client.full_name }}</td>
+                        <td>{{ deal.manager.full_name }}</td>
+                        <td>{{ deal.get_status_display }}</td>
+                        <td>{{ deal.amount }} BYN</td>
+                        <td>{{ deal.agreement_date|date:"d/m/Y" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">Сделок нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+{% endblock %}

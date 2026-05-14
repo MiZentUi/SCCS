@@ -1,0 +1,32 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Промокоды{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Действующие промокоды</h2>
+        {% for promo in active_promos %}
+            <article class="card">
+                <h3 style="margin-top:0;">{{ promo.code }}</h3>
+                <p>{{ promo.description }}</p>
+                <p>Скидка: {{ promo.discount_percent }}%</p>
+                <p class="muted">Период: {{ promo.starts_at|date:"d/m/Y" }} - {{ promo.ends_at|date:"d/m/Y" }}</p>
+            </article>
+        {% empty %}
+            <p>Активных промокодов нет.</p>
+        {% endfor %}
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Архив</h2>
+        {% for promo in archived_promos %}
+            <article class="card">
+                <h3 style="margin-top:0;">{{ promo.code }}</h3>
+                <p>{{ promo.description }}</p>
+                <p>Скидка: {{ promo.discount_percent }}%</p>
+            </article>
+        {% empty %}
+            <p>Архив пуст.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

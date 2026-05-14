@@ -1,0 +1,50 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Статистические показатели</h2>
+        <div class="grid">
+            <article class="card"><strong>{{ total_amount }}</strong><br>общая сумма сделок</article>
+            <article class="card"><strong>{{ average_amount }}</strong><br>средняя сумма сделки</article>
+            <article class="card"><strong>{{ median_amount }}</strong><br>медиана по сумме</article>
+            <article class="card"><strong>{{ mode_amount }}</strong><br>мода по сумме</article>
+            <article class="card"><strong>{{ popular_type }}</strong><br>самый популярный вид</article>
+            <article class="card"><strong>{{ profitable_type }}</strong><br>самый прибыльный вид</article>
+        </div>
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Диаграмма по видам недвижимости</h2>
+        {% for item in chart_data %}
+            <div class="chart-row">
+                <div>{{ item.label }}</div>
+                <div class="chart-bar"><span style="width: {{ item.width }}px;"></span></div>
+                <div>{{ item.count }}</div>
+            </div>
+        {% empty %}
+            <p>Пока нет данных для диаграммы.</p>
+        {% endfor %}
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Клиенты в алфавитном порядке</h2>
+        {% for client in alphabetical_clients %}
+            <article class="card">
+                <p style="margin:0;">{{ client.full_name }} | {{ client.phone }}</p>
+            </article>
+        {% empty %}
+            <p>Клиентов нет.</p>
+        {% endfor %}
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Статусы сделок</h2>
+        {% for item in status_summary %}
+            <p>{{ item.status }}: {{ item.total }}</p>
+        {% empty %}
+            <p>Нет данных.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

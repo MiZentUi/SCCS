@@ -1,0 +1,14 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Добавить отзыв{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Новый отзыв</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Отправить</button>
+        </form>
+    </section>
+{% endblock %}

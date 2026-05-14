@@ -1,0 +1,14 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Вход</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Войти</button>
+        </form>
+    </section>
+{% endblock %}

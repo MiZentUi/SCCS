@@ -1,0 +1,25 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Вакансии{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Вакансии</h2>
+        {% for vacancy in vacancies %}
+            <article class="card">
+                <h3 style="margin-top:0;">{{ vacancy.title }}</h3>
+                <p>{{ vacancy.description }}</p>
+                <p class="muted">
+                    Зарплата:
+                    {% if vacancy.salary_from or vacancy.salary_to %}
+                        {{ vacancy.salary_from|default:"?" }} - {{ vacancy.salary_to|default:"?" }} BYN
+                    {% else %}
+                        по договоренности
+                    {% endif %}
+                </p>
+            </article>
+        {% empty %}
+            <p>Открытых вакансий нет.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

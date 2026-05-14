@@ -1,0 +1,78 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Личный кабинет</h2>
+        <div class="grid">
+            <article class="card">
+                <h3 style="margin-top:0;">Профиль</h3>
+                <p>{{ profile.full_name }}</p>
+                <p>Роль: {{ profile.get_role_display }}</p>
+                <p>Телефон: {{ profile.phone }}</p>
+                <p>Часовой пояс: {{ profile.timezone }}</p>
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Дата и время</h3>
+                <p>Для пользователя: {{ current_datetime_local|date:"d/m/Y H:i" }}</p>
+                <p>Для UTC: {{ current_datetime_utc|date:"d/m/Y H:i" }}</p>
+                <pre>{{ current_calendar }}</pre>
+            </article>
+            <article class="card">
+                <h3 style="margin-top:0;">Курсы валют</h3>
+                {% if exchange_rates %}
+                    {% for code, payload in exchange_rates.items %}
+                        <p>{{ code }}: {{ payload.rate }} BYN за {{ payload.scale }}</p>
+                    {% endfor %}
+                {% else %}
+                    <p class="muted">Валютные данные недоступны.</p>
+                {% endif %}
+            </article>
+        </div>
+        {% for error in api_errors %}
+            <p class="danger">{{ error }}</p>
+        {% endfor %}
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Мои сделки</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Объект</th>
+                    <th>Статус</th>
+                    <th>Сумма</th>
+                    <th>Дата договора</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for deal in deals %}
+                    <tr>
+                        <td><a href="{% url 'realty:deal-detail' deal.pk %}">{{ deal.property.title }}</a></td>
+                        <td>{{ deal.get_status_display }}</td>
+                        <td>{{ deal.amount }} BYN</td>
+                        <td>{{ deal.agreement_date|date:"d/m/Y" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4">Сделок пока нет.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Связанные объекты</h2>
+        <div class="property-grid">
+            {% for property in properties %}
+                <article class="card">
+                    <h3 style="margin-top:0;"><a href="{% url 'realty:property-detail' property.slug %}">{{ property.title }}</a></h3>
+                    <p>{{ property.city }}, {{ property.address }}</p>
+                    <p>{{ property.price }} BYN</p>
+                </article>
+            {% empty %}
+                <p>Объектов пока нет.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

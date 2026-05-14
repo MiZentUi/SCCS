@@ -1,0 +1,18 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Словарь терминов{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Словарь терминов и понятий</h2>
+        {% for entry in entries %}
+            <article class="card">
+                <h3 style="margin-top:0;">{{ entry.question }}</h3>
+                <p>{{ entry.answer }}</p>
+                <p class="muted">Добавлено: {{ entry.created_at|date:"d/m/Y H:i" }}</p>
+            </article>
+        {% empty %}
+            <p>Записей пока нет.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

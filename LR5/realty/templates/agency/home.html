@@ -1,0 +1,44 @@
+{% extends "agency/base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h2 style="margin-top:0;">Главная</h2>
+        {% if latest_article %}
+            <p><strong>Последняя опубликованная статья:</strong> {{ latest_article.title }}</p>
+            <p>{{ latest_article.summary }}</p>
+            <p class="muted">Дата публикации: {{ latest_article.published_at|date:"d/m/Y H:i" }}</p>
+        {% else %}
+            <p>Новости пока не опубликованы.</p>
+        {% endif %}
+    </section>
+
+    <section class="stats">
+        <article class="card"><strong>{{ total_properties }}</strong><br>объектов в базе</article>
+        <article class="card"><strong>{{ total_deals }}</strong><br>сделок в системе</article>
+        <article class="card"><strong>{{ employee_count }}</strong><br>сотрудников</article>
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Календарь и дата</h2>
+        <p>Дата для пользователя: {{ current_date_local }}</p>
+        <pre>{{ current_calendar }}</pre>
+    </section>
+
+    <section class="hero">
+        <h2 style="margin-top:0;">Подборка объектов</h2>
+        <div class="property-grid">
+            {% for property in featured_properties %}
+                <article class="card">
+                    <h3 style="margin-top:0;"><a href="{% url 'realty:property-detail' property.slug %}">{{ property.title }}</a></h3>
+                    <p>{{ property.city }}, {{ property.address }}</p>
+                    <p>{{ property.get_deal_kind_display }} | {{ property.property_type.name }}</p>
+                    <p><strong>{{ property.price }} BYN</strong></p>
+                </article>
+            {% empty %}
+                <p>Объекты пока не добавлены.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
