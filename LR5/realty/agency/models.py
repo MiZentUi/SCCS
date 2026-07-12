@@ -10,6 +10,7 @@ from django.template.defaultfilters import slugify
 from django.urls import reverse
 from django.utils import timezone
 
+from .timezones import get_default_timezone_name, get_timezone_choices
 from .validators import phone_validator, validate_adult
 
 
@@ -65,12 +66,7 @@ class UserProfile(models.Model):
         (ROLE_EMPLOYEE, "Сотрудник"),
         (ROLE_CLIENT, "Клиент"),
     )
-    TIMEZONE_CHOICES = (
-        ("Europe/Minsk", "Europe/Minsk"),
-        ("UTC", "UTC"),
-        ("Europe/Moscow", "Europe/Moscow"),
-        ("Europe/Warsaw", "Europe/Warsaw"),
-    )
+    TIMEZONE_CHOICES = get_timezone_choices
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default=ROLE_CLIENT)
@@ -79,7 +75,7 @@ class UserProfile(models.Model):
     timezone = models.CharField(
         max_length=64,
         choices=TIMEZONE_CHOICES,
-        default="Europe/Minsk",
+        default=get_default_timezone_name,
     )
     photo_url = models.URLField(blank=True)
     position = models.CharField(max_length=120, blank=True)

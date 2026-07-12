@@ -73,6 +73,7 @@ class ViewTests(BaseDataMixin):
         response = self.client.get(reverse("realty:dashboard"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, self.property.title)
+        self.assertContains(response, "data:image/png;base64")
 
     def test_deal_api_requires_login(self):
         response = self.client.get(reverse("realty:api-deal-stats"))
@@ -93,3 +94,4 @@ class ViewTests(BaseDataMixin):
         response = self.client.get(reverse("realty:analytics"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Статистические показатели")
+        self.assertContains(response, "data:image/png;base64")

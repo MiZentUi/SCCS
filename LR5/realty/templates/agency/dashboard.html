@@ -36,6 +36,15 @@
     </section>
 
     <section class="hero">
+        <h2 style="margin-top:0;">Статистика по видам недвижимости</h2>
+        {% if property_type_chart_uri %}
+            <img class="chart-image" src="{{ property_type_chart_uri|safe }}" alt="Диаграмма сделок по видам недвижимости">
+        {% else %}
+            <p>Пока нет данных для диаграммы.</p>
+        {% endif %}
+    </section>
+
+    <section class="hero">
         <h2 style="margin-top:0;">Мои сделки</h2>
         <table>
             <thead>

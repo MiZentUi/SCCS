@@ -14,6 +14,18 @@ def env_bool(name: str, default: bool) -> bool:
     return value.lower() in {"1", "true", "yes", "on"}
 
 
+def detect_time_zone() -> str:
+    try:
+        from tzlocal import get_localzone_name
+    except ImportError:
+        return "UTC"
+
+    try:
+        return get_localzone_name()
+    except Exception:
+        return "UTC"
+
+
 SECRET_KEY = os.getenv(
     "DJANGO_SECRET_KEY",
     "change-me-in-env",
@@ -103,7 +115,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 LANGUAGE_CODE = "ru-ru"
-TIME_ZONE = os.getenv("DJANGO_TIME_ZONE", "Europe/Minsk")
+TIME_ZONE = os.getenv("DJANGO_TIME_ZONE") or detect_time_zone()
 USE_I18N = True
 USE_TZ = True
 

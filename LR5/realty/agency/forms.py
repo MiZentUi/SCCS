@@ -12,6 +12,7 @@ from .models import (
     client_profiles_queryset,
     employee_profiles_queryset,
 )
+from .timezones import get_default_timezone_name, get_timezone_choices
 from .validators import PHONE_PATTERN, validate_adult
 
 
@@ -30,8 +31,8 @@ class SignUpForm(UserCreationForm):
     )
     birth_date = forms.DateField(label="Дата рождения", widget=DateInput())
     timezone = forms.ChoiceField(
-        choices=UserProfile.TIMEZONE_CHOICES,
-        initial="Europe/Minsk",
+        choices=get_timezone_choices,
+        initial=get_default_timezone_name,
         label="Часовой пояс",
     )
 

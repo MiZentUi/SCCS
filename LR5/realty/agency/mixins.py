@@ -1,12 +1,12 @@
 import calendar
 from datetime import timezone as dt_timezone
-from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.contrib.auth.mixins import UserPassesTestMixin
 from django.utils import timezone
 
 from .models import CompanyInfo, UserProfile
+from .timezones import get_timezone
 
 
 class SiteContextMixin:
@@ -25,11 +25,8 @@ class SiteContextMixin:
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         timezone_name = self.get_timezone_name()
-        try:
-            user_timezone = ZoneInfo(timezone_name)
-        except Exception:
-            timezone_name = settings.TIME_ZONE
-            user_timezone = ZoneInfo(timezone_name)
+        user_timezone = get_timezone(timezone_name)
+        timezone_name = user_timezone.key
 
         utc_now = timezone.now().astimezone(dt_timezone.utc)
         local_now = utc_now.astimezone(user_timezone)

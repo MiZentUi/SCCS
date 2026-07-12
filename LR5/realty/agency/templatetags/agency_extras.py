@@ -1,7 +1,7 @@
-from zoneinfo import ZoneInfo
-
 from django import template
 from django.utils import timezone
+
+from agency.timezones import UTC_TIMEZONE_NAME, get_timezone
 
 
 register = template.Library()
@@ -13,10 +13,7 @@ def local_datetime(value, timezone_name):
         return ""
     if timezone.is_naive(value):
         value = timezone.make_aware(value, timezone.get_current_timezone())
-    try:
-        user_timezone = ZoneInfo(timezone_name)
-    except Exception:
-        user_timezone = timezone.get_current_timezone()
+    user_timezone = get_timezone(timezone_name)
     return value.astimezone(user_timezone).strftime("%d/%m/%Y %H:%M")
 
 
@@ -26,4 +23,4 @@ def utc_datetime(value):
         return ""
     if timezone.is_naive(value):
         value = timezone.make_aware(value, timezone.get_current_timezone())
-    return value.astimezone(ZoneInfo("UTC")).strftime("%d/%m/%Y %H:%M")
+    return value.astimezone(get_timezone(UTC_TIMEZONE_NAME)).strftime("%d/%m/%Y %H:%M")

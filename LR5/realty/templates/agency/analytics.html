@@ -17,15 +17,11 @@
 
     <section class="hero">
         <h2 style="margin-top:0;">Диаграмма по видам недвижимости</h2>
-        {% for item in chart_data %}
-            <div class="chart-row">
-                <div>{{ item.label }}</div>
-                <div class="chart-bar"><span style="width: {{ item.width }}px;"></span></div>
-                <div>{{ item.count }}</div>
-            </div>
-        {% empty %}
+        {% if property_type_chart_uri %}
+            <img class="chart-image" src="{{ property_type_chart_uri|safe }}" alt="Диаграмма сделок по видам недвижимости">
+        {% else %}
             <p>Пока нет данных для диаграммы.</p>
-        {% endfor %}
+        {% endif %}
     </section>
 
     <section class="hero">

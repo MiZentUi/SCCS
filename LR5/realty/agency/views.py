@@ -19,6 +19,7 @@ from django.views.generic import (
     UpdateView,
 )
 
+from .charts import collect_property_type_stats, render_property_type_chart
 from .forms import DealForm, PropertyForm, ReviewForm, SignUpForm
 from .mixins import EmployeeRequiredMixin, SiteContextMixin
 from .models import (
@@ -171,6 +172,7 @@ class DashboardView(LoginRequiredMixin, SiteContextMixin, TemplateView):
         else:
             scoped_deals = deals.filter(client=profile)
             scoped_properties = properties.filter(deals__client=profile).distinct()
+        scoped_deals_list = list(scoped_deals)
 
         exchange_rates = None
         api_errors = []
@@ -182,10 +184,13 @@ class DashboardView(LoginRequiredMixin, SiteContextMixin, TemplateView):
         context.update(
             {
                 "profile": profile,
-                "deals": scoped_deals[:8],
+                "deals": scoped_deals_list[:8],
                 "properties": scoped_properties[:6],
                 "exchange_rates": exchange_rates,
                 "api_errors": api_errors,
+                "property_type_chart_uri": render_property_type_chart(
+                    collect_property_type_stats(scoped_deals_list)
+                ),
             }
         )
         return context
@@ -498,28 +503,11 @@ class AnalyticsView(LoginRequiredMixin, SiteContextMixin, TemplateView):
         except StatisticsError:
             mode_amount = "нет уникальной моды"
 
-        type_stats = {}
-        for deal in deals:
-            key = deal.property.property_type.name
-            type_stats.setdefault(key, {"count": 0, "total": Decimal("0.00")})
-            type_stats[key]["count"] += 1
-            type_stats[key]["total"] += deal.amount
-
-        sorted_types = sorted(type_stats.items(), key=lambda item: item[1]["count"], reverse=True)
-        max_count = max((item[1]["count"] for item in sorted_types), default=1)
-        chart_data = [
-            {
-                "label": name,
-                "count": payload["count"],
-                "total": payload["total"],
-                "width": max(24, int(payload["count"] / max_count * 320)),
-            }
-            for name, payload in sorted_types
-        ]
+        sorted_types = collect_property_type_stats(deals)
 
         popular_type = sorted_types[0][0] if sorted_types else "нет данных"
         profitable_type = (
-            max(type_stats.items(), key=lambda item: item[1]["total"])[0] if type_stats else "нет данных"
+            max(sorted_types, key=lambda item: item[1]["total"])[0] if sorted_types else "нет данных"
         )
 
         client_list = (
@@ -540,7 +528,7 @@ class AnalyticsView(LoginRequiredMixin, SiteContextMixin, TemplateView):
                 "mode_amount": mode_amount,
                 "popular_type": popular_type,
                 "profitable_type": profitable_type,
-                "chart_data": chart_data,
+                "property_type_chart_uri": render_property_type_chart(sorted_types),
                 "status_summary": self.get_scoped_deals().values("status").annotate(total=Count("id")),
             }
         )
